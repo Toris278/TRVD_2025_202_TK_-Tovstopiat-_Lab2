@@ -1,0 +1,24 @@
+const User = require('../models/user');
+
+exports.getUsers = async (req, res) => {
+    const users = await User.find();
+    res.render('users', { users });
+};
+
+exports.createUser = async (req, res) => {
+    const newUser = new User(req.body);
+    await newUser.save();
+    res.redirect('/users');
+};
+
+// Інші методи для оновлення та видалення користувачів
+exports.createUser = async (req, res) => {
+    const newUser = new User({
+        name: req.body.name,
+        level: req.body.level,
+        score: req.body.score
+    });
+
+    await newUser.save();
+    res.redirect('/users');  
+};
